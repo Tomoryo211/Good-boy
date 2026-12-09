@@ -20,7 +20,7 @@ html, body {
     width: 100%;
     min-height: 100dvh;
     overflow: hidden;
-    background: #000 url("/images/title/baclground_top2.png") center / cover no-repeat;
+    background: #000 url("/baclground_top2.png") center / cover no-repeat;
 }
 
 .menu-panel {
