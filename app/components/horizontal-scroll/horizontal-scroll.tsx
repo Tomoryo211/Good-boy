@@ -27,6 +27,9 @@ export default function HorizontalScrollGame({
     const playerImage = new Image();
     playerImage.src = "/inu.png";
 
+    const playerLeftImage = new Image();
+    playerLeftImage.src = "/inu%20left.png";
+
     const keyImage = new Image();
     keyImage.src = "/key.png";
 
@@ -35,6 +38,7 @@ export default function HorizontalScrollGame({
     const item = { x: 0, y: 760, width: 82, height: 120, visible: true };
     const camera = { x: 0 };
     const keys: Record<Direction, boolean> = { left: false, right: false };
+    let facingLeft = false;
     let hasKey = false;
     let returned = false;
     let ended = false;
@@ -90,6 +94,9 @@ export default function HorizontalScrollGame({
 
     const draw = () => {
       if (!ended) {
+        if (keys.left && !keys.right) facingLeft = true;
+        if (keys.right && !keys.left) facingLeft = false;
+
         if (keys.left) player.x -= player.speed;
         if (keys.right) player.x += player.speed;
 
@@ -131,9 +138,14 @@ export default function HorizontalScrollGame({
           item.height,
         );
       }
-      if (playerImage.complete && playerImage.naturalWidth) {
+      const currentPlayerImage =
+        facingLeft && playerLeftImage.complete && playerLeftImage.naturalWidth
+          ? playerLeftImage
+          : playerImage;
+
+      if (currentPlayerImage.complete && currentPlayerImage.naturalWidth) {
         context.drawImage(
-          playerImage,
+          currentPlayerImage,
           player.x - camera.x,
           player.y,
           player.width,
