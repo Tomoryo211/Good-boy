@@ -1,3 +1,4 @@
+
 .game-wrap {
   position: relative;
   width: min(100vw, calc(100dvh * 16 / 9));

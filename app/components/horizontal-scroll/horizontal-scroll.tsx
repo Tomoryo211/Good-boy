@@ -25,7 +25,7 @@ export default function HorizontalScrollGame({
     background.src = "/background.png";
 
     const playerImage = new Image();
-    playerImage.src = "/dog.png";
+    playerImage.src = "/inu.png";
 
     const keyImage = new Image();
     keyImage.src = "/key.png";
