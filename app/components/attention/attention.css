@@ -28,11 +28,15 @@
 
 .attention-next{ 
     display:inline-block; 
+    padding:0;
+    border:0;
     color:#fcfcfc; 
+    background:transparent;
     text-decoration:none; 
     font-size:30px; 
     margin-bottom:24px; 
     font-family:"Hina Mincho",serif; 
+    cursor:pointer;
 }
 
 .attention-next:hover{

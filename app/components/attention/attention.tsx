@@ -1,7 +1,10 @@
-import Link from "next/link";
 import "./attention.css";
 
-export default function Attention() {
+type AttentionProps = {
+    onContinue: () => void;
+};
+
+export default function Attention({ onContinue }: AttentionProps) {
     return (
         <main className="attention-screen">
             <img className="attention-image" src="/attention.png" alt="ATTENTION" />
@@ -12,7 +15,7 @@ export default function Attention() {
                     心臓の弱い方や、刺激の強い表現が苦手な方はご注意ください。<br />
                     無理をせず、自分のペースでお楽しみください。
                     </p>
-                    <Link className="attention-next" href="/game">次へ</Link>
+                    <button className="attention-next" type="button" onClick={onContinue}>次へ</button>
                 </div>
         </main>
     );

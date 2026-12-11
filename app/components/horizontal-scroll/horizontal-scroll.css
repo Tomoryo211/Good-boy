@@ -1,0 +1,83 @@
+.game-wrap {
+  position: relative;
+  width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: auto;
+  background: #000;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-controls {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.game-controls button {
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: 28px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-controls button:active {
+  background: #ccc;
+}
+
+.game-ending {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.game-ending img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.game-ending button {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  min-width: 180px;
+  padding: 14px 32px;
+  transform: translateX(-50%);
+  border: 2px solid #eee;
+  border-radius: 8px;
+  color: #fff;
+  background: rgb(0 0 0 / 80%);
+  font: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.game-ending button:hover {
+  color: #111;
+  background: #fff;
+}
+
+@media (max-aspect-ratio: 16 / 9) {
+  .game-wrap {
+    width: 100vw;
+  }
+}
